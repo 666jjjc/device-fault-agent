@@ -1,0 +1,33 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: device-fault-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: device_management
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./sql/docker-init.sql:/docker-entrypoint-initdb.d/01-init.sql
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_general_ci"]
+
+  agent:
+    image: maven:3.9.9-eclipse-temurin-21
+    container_name: device-fault-agent
+    working_dir: /app
+    volumes:
+      - .:/app
+    ports:
+      - "8088:8088"
+    environment:
+      SPRING_PROFILES_ACTIVE: default
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: device_management
+      DB_USER: root
+      DB_PASSWORD: root
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+    depends_on:
+      - mysql
+    command: ["mvn", "-q", "spring-boot:run"]

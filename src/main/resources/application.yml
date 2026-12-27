@@ -1,0 +1,48 @@
+server:
+  port: 8088
+
+spring:
+  application:
+    name: device-fault-agent
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:standalone}
+  jackson:
+    default-property-inclusion: non_null
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/${DB_NAME:device_management}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:root}
+  sql:
+    init:
+      mode: never
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+      logic-delete-field: delFlag
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+fault-agent:
+  llm:
+    api-key: ${OPENAI_API_KEY:${DEEPSEEK_API_KEY:}}
+    base-url: ${OPENAI_BASE_URL:https://api.deepseek.com}
+    model: ${OPENAI_MODEL:deepseek-chat}
+    timeout-ms: 15000
+    temperature: 0.2
+  agent:
+    max-steps: 8
+    tool-max-retries: 2
+    memory-compress-threshold: 8
+    memory-keep-messages: 4
+  retrieval:
+    top-k: 4
+
+logging:
+  level:
+    com.dms.faultagent: info

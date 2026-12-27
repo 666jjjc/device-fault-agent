@@ -1,0 +1,62 @@
+[
+  {
+    "id": "q1",
+    "deviceCode": "SB-2024-0003",
+    "query": "开机后显示器无信号，主机灯亮但屏幕黑屏",
+    "expectedSourceIds": ["lenovo-qitian-m450#no-display"]
+  },
+  {
+    "id": "q2",
+    "deviceCode": "SB-2024-0010",
+    "query": "空调制冷效果差，出风不凉",
+    "expectedSourceIds": ["midea-kfr-35gw#weak-cooling"]
+  },
+  {
+    "id": "q3",
+    "deviceCode": "SB-2024-0030",
+    "query": "系统蓝屏，重启后无法进入桌面",
+    "expectedSourceIds": ["dell-optiplex-7010#bsod"]
+  },
+  {
+    "id": "q4",
+    "deviceCode": "SB-2024-0009",
+    "query": "投影仪亮度严重下降，画面偏黄",
+    "expectedSourceIds": ["epson-cb-x50#low-brightness"]
+  },
+  {
+    "id": "q5",
+    "deviceCode": "SB-2024-0020",
+    "query": "洗衣机脱水时异响",
+    "expectedSourceIds": ["haier-eg100#spin-noise"]
+  },
+  {
+    "id": "q6",
+    "deviceCode": "SB-2024-0027",
+    "query": "交换机端口指示灯异常",
+    "expectedSourceIds": ["huawei-s5735#port-led"]
+  },
+  {
+    "id": "q7",
+    "deviceCode": "SB-2024-0040",
+    "query": "打印机卡纸，打印中途停止",
+    "expectedSourceIds": ["hp-laserjet-m17#paper-jam"]
+  },
+  {
+    "id": "q8",
+    "deviceCode": "SB-2024-0006",
+    "query": "智能门锁指纹无法开锁",
+    "expectedSourceIds": ["desman-q5#unlock-fail"]
+  },
+  {
+    "id": "q9",
+    "deviceCode": "SB-2024-0001",
+    "query": "系统运行缓慢，疑似硬盘老化",
+    "expectedSourceIds": ["lenovo-qitian-m450#slow-disk"]
+  },
+  {
+    "id": "q10",
+    "deviceCode": "SB-2024-0018",
+    "query": "设备无法开机，主板电容鼓包",
+    "expectedSourceIds": ["hp-prodesk-400-g9#motherboard"]
+  }
+]
